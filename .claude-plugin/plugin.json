@@ -1,0 +1,8 @@
+{
+  "name": "disk-analysis",
+  "version": "0.1.0",
+  "description": "Explains what is filling your Mac's disk in plain words, and what is safe to remove. Report only: it never deletes anything.",
+  "author": { "name": "Bharath Kandula" },
+  "license": "MIT",
+  "keywords": ["macos", "disk-space", "storage", "cleanup"]
+}

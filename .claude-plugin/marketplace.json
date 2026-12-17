@@ -1,0 +1,12 @@
+{
+  "name": "disk-analysis",
+  "description": "A Claude Code skill that explains what is filling your Mac's disk.",
+  "owner": { "name": "Bharath Kandula" },
+  "plugins": [
+    {
+      "name": "disk-analysis",
+      "source": "./",
+      "description": "Explains what is filling your Mac's disk in plain words, and what is safe to remove. Report only: it never deletes anything."
+    }
+  ]
+}
