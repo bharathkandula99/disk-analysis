@@ -1,10 +1,9 @@
 # disk-analysis
 
-A Claude Code skill that explains what is filling your Mac's disk, in plain words, and what is
-safe to remove.
+A Claude Code skill that explains what is filling your Mac's disk, in plain words, and removes
+what you choose.
 
-**It only reports. It never deletes anything.** For each item it tells you how to remove it
-yourself.
+**Nothing is removed until you've seen the exact list and said yes.**
 
 ## What you get
 
@@ -26,6 +25,21 @@ Android testing tools. About 13 GB can go right now with no risk.
 For developers, it also finds build files, old SDKs and emulators, and checks every git repo for
 work that exists only on your Mac: unpushed commits, stashes, and ignored files such as `.env` or
 signing keys.
+
+## How removing works
+
+1. You pick numbers from the report.
+2. Claude shows exactly what would go, how big it is and whether it comes back, and asks you.
+3. For things that can't be rebuilt, like an old app's data, it asks one more question about what
+   you could lose.
+4. Things that can be rebuilt are deleted. Everything else goes to the Trash, so you can put it
+   back. That space returns when you empty the Trash.
+
+Claude removes things only through one script, `safe_delete.sh`. It knows a short list of
+disposable items and refuses everything else: personal folders, projects, data of apps you still
+have, and anything a program is using. If you'd rather run the command yourself, ask for it.
+
+Photos, documents, messages and project folders are never removed for you.
 
 ## Install
 
@@ -65,8 +79,8 @@ through), like anything else in a Claude chat.
   before it looks inside a project.
 - Email addresses in names are replaced with "(email hidden)".
 - The check also asks Apple whether a macOS update is waiting.
-- The only thing it saves is a small list of folder names and sizes in
-  `~/.disk-analysis/history/`, so the next check can show what changed. You can delete it any time.
+- It saves two things in `~/.disk-analysis/`: a small list of folder names and sizes, so the next
+  check can show what changed, and a list of what was removed. You can delete them any time.
 
 If some names on your Mac are confidential, don't run it there.
 
@@ -74,16 +88,16 @@ If some names on your Mac are confidential, don't run it there.
 
 - This is an early version, tested so far on one Apple silicon Mac with macOS 27. If something
   looks wrong on yours, please open an issue. Remove private names from anything you paste.
-- "Safe" is a careful judgement, not a guarantee. Keep a backup, and use the Trash rather than
-  deleting for good.
-- "Never deletes" is an instruction Claude follows, and the scripts contain no delete step for
-  your files. Claude Code's own permission prompts still apply, so read a command before you
+- "Safe" is a careful judgement, not a guarantee. Keep a backup before you remove anything.
+- Asking you first is an instruction Claude follows, not a lock. The script's short list is the
+  hard limit. Claude Code's own permission prompts still apply, so read a command before you
   allow it.
 
 ## Tests
 
 `bash tests/run_tests.sh` checks the safety rules in a temporary folder with a fake home. It
-doesn't touch your own files.
+doesn't touch your own files. Add `--with-delete` to also test real removal, inside that
+temporary folder.
 
 ## Licence
 

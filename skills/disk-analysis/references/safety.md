@@ -12,7 +12,7 @@ Nothing personal is lost and nothing on the Mac uses it.
 
 | Item | Required check |
 |---|---|
-| IDE cache/settings/log folders for a version that is not installed | Version not in the installed list from product-info.json (developer.sh marks it). Back up any Local History or scratch files first (see removing.md). |
+| IDE cache/settings/log folders for a version that is not installed | Version not in the installed list from product-info.json (developer.sh marks it). The script sends folders with Local History or settings to the Trash, so they can be put back. |
 | App update leftovers (`*ShipIt*`, `*/org.sparkle-project.Sparkle`, `*updater*` in Caches) | The app is closed (or not installed) **and** no update is under way. An open app with a big folder here may be partway through an update: then it isn't a leftover yet. Say "after it finishes updating". |
 | Package manager download caches: npm `_cacache`, Yarn, pip, Homebrew downloads (`~/Library/Caches/Homebrew`), CocoaPods, Bun | No install is running. |
 | Memory dumps and crash files (`.hprof`, `java_error_in_*.log`, `core.*`) | It's a dump file, not a log someone is investigating right now (ask if it's from today). |

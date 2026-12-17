@@ -8,8 +8,7 @@ L="$HOME/Library"
 section "ANDROID SDK"
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$L/Android/sdk}}"
 AVD="${ANDROID_AVD_HOME:-$HOME/.android/avd}"
-# Which system image each emulator uses (config lines may have spaces around '=').
-avd_image() { sed -n -E 's|^image\.sysdir\.1 *= *system-images/(.*[^/])/?$|\1|p' "$1/config.ini" 2>/dev/null | head -1; }
+# Which system image each emulator uses.
 : > "${ERRF}.img"
 for a in "$AVD"/*.avd "$AVD"/gradle-managed/*.avd; do
   [ -d "$a" ] && printf "%s\t%s\n" "$(avd_image "$a")" "$(basename "$a" .avd)" >> "${ERRF}.img"

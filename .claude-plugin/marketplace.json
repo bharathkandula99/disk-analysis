@@ -6,7 +6,7 @@
     {
       "name": "disk-analysis",
       "source": "./",
-      "description": "Explains what is filling your Mac's disk in plain words, and what is safe to remove. Report only: it never deletes anything."
+      "description": "Explains what is filling your Mac's disk in plain words, and removes only what you pick and confirm."
     }
   ]
 }

@@ -111,6 +111,9 @@ time_machine_status() {
   fi
 }
 
+# The Android system image an emulator folder (.avd) uses. Config lines may have spaces around '='.
+avd_image() { sed -n -E 's|^image\.sysdir\.1 *= *system-images/(.*[^/])/?$|\1|p' "$1/config.ini" 2>/dev/null | head -1; }
+
 # Data-folder names ("AndroidStudio2025.1") of the IDE versions installed on this Mac.
 installed_ides() {
   local a f
